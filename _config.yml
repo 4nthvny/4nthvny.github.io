@@ -120,7 +120,7 @@ favicons: # Favicons are also used in the manifest file. Syntax is 'size: path'
   144: '/assets/logos/logo2 (1).png'
   180: '/assets/logos/logo2 (1).png'
   512: '/assets/logos/logo2 (1).png'
-  1024: '/assets/logos/logo@1024px.png'
+  1024: '/assets/logos/logo2 (1).png'
 
 # 9. Site navigation
 navigation_header:
