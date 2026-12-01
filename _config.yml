@@ -79,7 +79,7 @@ defaults:
     scope:
       path: "writeups/htb"
     values:
-      image: "/assets/images/hackcat.png" # Share image for Hack The Box write-ups
+      image: "/assets/images/hackcat-v2.png" # Share image for Hack The Box write-ups
   -
     scope:
       path: ""
