@@ -74,7 +74,7 @@ defaults:
     scope:
       path: ""
     values:
-      image: "/assets/logos/panda.jpg" # Default image for sharing
+      image: "/assets/logos/logo2%20(1).png" # Default image for sharing
   -
     scope:
       path: "writeups/htb"
