@@ -3,6 +3,7 @@ title: CompTIA Security+
 layout: post
 date: 2025-05-21
 permalink: /certifications/security+/
+image: /assets/images/secplus.png
 ---
 # My Honest Review 
 --- 
