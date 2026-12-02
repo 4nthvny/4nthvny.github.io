@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Post from '../layouts/Post.astro';
+import { allEntries, categoryOf, slugOf, type Entry } from '../lib/site';
+
+export async function getStaticPaths() {
+  const all = await allEntries();
+  return all.map((entry) => {
+    const siblings = all.filter((e) => categoryOf(e) === categoryOf(entry));
+    const i = siblings.indexOf(entry);
+    return {
+      params: { slug: slugOf(entry) },
+      props: { entry, next: siblings[i - 1], prev: siblings[i + 1] },
+    };
+  });
+}
+
+interface Props { entry: Entry; next?: Entry; prev?: Entry }
+const { entry, next, prev } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<Post entry={entry} headings={headings} next={next} prev={prev}>
+  <Content />
+</Post>

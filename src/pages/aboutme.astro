@@ -1,0 +1,29 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const page = await getEntry('pages', 'about');
+if (!page) throw new Error('missing src/content/pages/about.md');
+const { Content } = await render(page);
+---
+<Base title="About me" image="/assets/images/cybercat.jpg">
+  <div class="wrap">
+    <article class="prose about">
+      <Content />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .about { max-width: 76ch; margin: 0 auto; padding-top: 56px; }
+  .about :global(.about-hero) {
+    /* the one round thing on the site, same as the old blog's profile circle */
+    display: block;
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    margin: 0 auto 2em;
+  }
+</style>

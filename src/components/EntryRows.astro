@@ -1,0 +1,16 @@
+---
+import { urlOf, readingTime, fmtDate, isoDate, type Entry } from '../lib/site';
+interface Props { entries: Entry[] }
+const { entries } = Astro.props;
+---
+<ul class="rows">
+  {entries.map((e) => (
+    <li>
+      <a href={urlOf(e)}>
+        <span class="t">{e.data.title}</span>
+        <time class="d" datetime={isoDate(e.data.date)}>{fmtDate(e.data.date)}</time>
+        <span class="r">{readingTime(e.body)} min</span>
+      </a>
+    </li>
+  ))}
+</ul>

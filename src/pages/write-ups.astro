@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryRows from '../components/EntryRows.astro';
+import { CATEGORIES, entriesIn, type CategoryKey } from '../lib/site';
+
+const keys: CategoryKey[] = ['bandit', 'htb', 'projects'];
+const groups = await Promise.all(keys.map(async (k) => ({ key: k, meta: CATEGORIES[k], entries: await entriesIn(k) })));
+const total = groups.reduce((n, g) => n + g.entries.length, 0);
+---
+<Base title="Write-Ups" description="Below are all my public cybersecurity writeups.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Write-ups · {total} entries</p>
+      <h1>Write-Ups</h1>
+      <p class="lede">Below are all my public cybersecurity writeups:</p>
+      <div class="filter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" /></svg>
+        <input id="q" type="search" placeholder="Filter by name, e.g. Fluffy" autocomplete="off" aria-label="Filter write-ups" />
+      </div>
+    </header>
+
+    {groups.map((g) => (
+      <section class="group" data-group>
+        <div class="section-head">
+          <h2>{g.meta.label}</h2>
+          <a href={g.meta.href}>{g.entries.length} {g.entries.length === 1 ? 'entry' : 'entries'} →</a>
+        </div>
+        <EntryRows entries={g.entries} />
+      </section>
+    ))}
+    <p class="empty" hidden>No write-ups match that filter.</p>
+  </div>
+</Base>
+
+<script>
+  const q = document.querySelector<HTMLInputElement>('#q');
+  const empty = document.querySelector<HTMLElement>('.empty');
+  q?.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+      let n = 0;
+      g.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const hit = !v || (li.textContent ?? '').toLowerCase().includes(v);
+        li.hidden = !hit;
+        if (hit) n++;
+      });
+      g.hidden = n === 0;
+      shown += n;
+    });
+    if (empty) empty.hidden = shown > 0;
+  });
+</script>
+
+<style>
+  .group + .group { margin-top: 56px; }
+  .filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    max-width: 420px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    background: var(--surface);
+    padding: 0 14px;
+  }
+  .filter:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .filter svg { width: 16px; height: 16px; fill: var(--dim); flex-shrink: 0; }
+  .filter input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--text); font: 15px var(--sans); padding: 12px 0; }
+  .empty { color: var(--muted); }
+</style>

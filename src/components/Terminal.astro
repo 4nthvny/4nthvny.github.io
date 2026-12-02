@@ -1,0 +1,118 @@
+---
+---
+<div class="term" data-terminal>
+  <div class="term-bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">anthony@home: ~</span>
+    <span class="term-flags" title="flags captured">⚑ <b data-ctf-progress>0/5</b></span>
+  </div>
+  <div class="term-body" data-term-scroll>
+    <div class="term-out" data-term-out aria-live="polite"></div>
+    <form class="term-line" data-term-form autocomplete="off">
+      <label class="p" data-term-prompt for="term-input">anthony@home:~$</label>
+      <input
+        id="term-input"
+        data-term-input
+        type="text"
+        spellcheck="false"
+        autocapitalize="off"
+        autocorrect="off"
+        enterkeyhint="send"
+        aria-label="terminal input"
+      />
+    </form>
+  </div>
+</div>
+
+<script>
+  import { mountTerminal } from '../scripts/terminal';
+  document.querySelectorAll<HTMLElement>('[data-terminal]').forEach(mountTerminal);
+</script>
+
+<style>
+  .term {
+    /* the terminal keeps its own dark palette regardless of site theme */
+    --accent: #b794f6;
+    --accent-soft: rgba(183, 148, 246, 0.14);
+    --panel: #0a0a0a;
+    --line: #1a1a1a;
+    --line-2: #2a2a2a;
+    --muted: #a3a3a3;
+    --dim: #a3a3a3;
+    --red: #ff5f56;
+    border: 1px solid #1f1f1f;
+    border-radius: 0;
+    background: #000;
+    overflow: hidden;
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    font-family: var(--mono);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .dots { display: inline-flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 0; background: #ff5f56; }
+  .dots i:nth-child(2) { background: #ffbd2e; }
+  .dots i:nth-child(3) { background: #27c93f; }
+  .term-title { flex: 1; text-align: center; }
+  .term-flags {
+    color: var(--muted);
+    border: 1px solid var(--line-2);
+    padding: 2px 8px;
+    border-radius: 0;
+  }
+  .term-flags b { color: #fff; font-weight: 600; }
+  :global(.term-flags.done) { border-color: #fff; }
+
+  .term-body {
+    height: min(520px, 62vh);
+    overflow-y: auto;
+    padding: 14px 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    cursor: text;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+  }
+  @media (max-width: 560px) {
+    .term-body { height: 380px; font-size: 12.5px; padding: 12px; }
+  }
+  .term-out :global(.ln) { white-space: pre-wrap; word-break: break-word; min-height: 1.55em; color: #f2f2f2; }
+  .term-out :global(.ln.dim) { color: var(--dim); }
+  .term-out :global(.ln.err) { color: var(--red); }
+  .term-out :global(.ln.ok) { color: #fff; }
+  .term-out :global(.ln.cmd) { color: #fff; }
+  .term-out :global(.ln.art) {
+    color: #fff;
+    line-height: 1.05;
+    font-size: 0.78em;
+    white-space: pre;
+    overflow-x: auto;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+  }
+  .term :global(.p) { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .term :global(.p.is-root) { color: var(--red); }
+
+  .term-line { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+  .term-line input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    padding: 0;
+    color: #fff;
+    font: inherit;
+    caret-color: var(--accent);
+  }
+</style>

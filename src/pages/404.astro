@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { NAV } from '../lib/site';
+---
+<Base title="404" description="Page Not Found" noindex>
+  <div class="wrap nf">
+    <h1>404</h1>
+    <p>Sorry, but the page could not be found.</p>
+    <p>Are you looking for:</p>
+    <div class="links">
+      {NAV.map((n) => <a class="btn" href={n.href}>{n.title}</a>)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .nf { padding-top: clamp(64px, 12vw, 140px); }
+  h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -0.04em; margin: 0 0 12px; }
+  p { color: var(--muted); margin: 0 0 6px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+</style>

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Terminal from '../components/Terminal.astro';
+---
+<Base title="CTF" description="A tiny capture-the-flag in the browser: five flags hidden on a fake Linux box.">
+  <div class="wrap ctf">
+    <header class="ctf-head">
+      <h1>have fun while ur here :]</h1>
+      <p>
+        Five flags are hidden on this fake Linux box, all in the format <code>anthony&#123;...&#125;</code>. Start with
+        <code>cat readme.txt</code>, use <code>hint</code> if you get stuck, and <code>submit</code> what you find.
+      </p>
+    </header>
+    <Terminal />
+    <ul class="tips">
+      <li><kbd>Tab</kbd> completes commands and files</li>
+      <li><kbd>↑</kbd> <kbd>↓</kbd> go through history</li>
+      <li>Pipes work: <code>cat x | base64 -d</code></li>
+      <li>Progress saves in your browser</li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .ctf { max-width: 940px; padding-top: clamp(40px, 7vw, 72px); }
+  .ctf-head { margin-bottom: 28px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.035em; line-height: 1.1; margin: 0 0 12px; }
+  .ctf-head p { color: var(--muted); margin: 0; max-width: 64ch; }
+  code, kbd {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    padding: 0.1em 0.4em;
+    border-radius: 0;
+  }
+  .tips {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-size: 14px;
+    color: var(--dim);
+  }
+</style>

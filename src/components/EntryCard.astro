@@ -1,0 +1,20 @@
+---
+import { CATEGORIES, categoryOf, urlOf, readingTime, excerpt, fmtDate, isoDate, type Entry } from '../lib/site';
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const cat = CATEGORIES[categoryOf(entry)];
+// only entries with their own image get a thumbnail (the HTB fallback is for social previews)
+const img = entry.data.image;
+---
+<a class="card" href={urlOf(entry)}>
+  {img && <div class="thumb"><img src={img} alt="" loading="lazy" decoding="async" /></div>}
+  <div class="body">
+    <div class="meta">
+      <span class="tag">{cat.short}</span>
+      <time datetime={isoDate(entry.data.date)}>{fmtDate(entry.data.date)}</time>
+    </div>
+    <h3>{entry.data.title}</h3>
+    <p>{excerpt(entry.body, 150)}</p>
+    <span class="more">Read · {readingTime(entry.body)} min →</span>
+  </div>
+</a>
