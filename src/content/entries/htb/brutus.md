@@ -94,7 +94,7 @@ For this question we can simply google the MITRE ATT&CK knowledge base and find 
 
  
 
-![2025-05-27 18_42_56-Create Account, Technique T1136 - Enterprise _ MITRE ATT&CK®.png](attachment:1e954f09-efaf-47c1-afc3-436a3c481036:2025-05-27_18_42_56-Create_Account_Technique_T1136_-_Enterprise___MITRE_ATTCK.png)
+![2025-05-27 18_42_56-Create Account, Technique T1136 - Enterprise _ MITRE ATT&CK®.png](/assets/images/writeups/brutus-t1136.png)
 
 in this case, since the user created a local account it would be T1136.001
 
