@@ -9,7 +9,7 @@ const { cat, view = 'rows', eyebrow = 'Write-ups' } = Astro.props;
 const meta = CATEGORIES[cat];
 const entries = await entriesIn(cat);
 ---
-<Base title={meta.title} description={meta.blurb}>
+<Base title={'tab' in meta ? meta.tab : meta.title} description={meta.blurb}>
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">{eyebrow} · {entries.length} {entries.length === 1 ? 'entry' : 'entries'}</p>
