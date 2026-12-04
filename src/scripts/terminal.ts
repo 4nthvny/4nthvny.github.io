@@ -501,7 +501,7 @@ Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds`;
         `     //   \\ \\      Host: Cal Poly Pomona, Information Security`,
         `    (|     | )     Role: Looking.. pls hire :0`,
         `   /'\\_   _/\`\\     Interests: detection engineering, threat hunting`,
-        `   \\___)=(___/     Certs: Security+, CRTO, BTL1`,
+        `   \\___)=(___/     Certs: Security+, CRTO, BTL1, CDEA`,
         `                   Flags: ${solved.size}/${FLAGS.length}`,
       ];
       return lines.join('\n');
@@ -510,7 +510,8 @@ Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds`;
     certs: () => `Certifications:
 - CompTIA Security+
 - Red Team Operator
-- Blue Team Level 1`,
+- Blue Team Level 1
+- Certified Detection Engineering Associate`,
 
     writeups: () => `write-ups:
 - htb        Hack The Box machines + Sherlocks

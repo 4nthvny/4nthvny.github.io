@@ -18,7 +18,7 @@ Hi, I'm Anthony, I am currently a student at Cal Poly Pomona studying Informatio
 
 ## Certifications 
 
-[CompTIA Security+](https://www.comptia.org/en-us/certifications/security/) | [Red Team Operator](https://www.zeropointsecurity.co.uk/course/red-team-ops) | [Blue Team Level 1](https://www.securityblue.team/certifications/blue-team-level-1) 
+[CompTIA Security+](https://www.comptia.org/en-us/certifications/security/) | [Red Team Operator](https://www.zeropointsecurity.co.uk/course/red-team-ops) | [Blue Team Level 1](https://www.securityblue.team/certifications/blue-team-level-1) | [Certified Detection Engineering Associate](https://www.centri.org/certifications/certified-detection-engineering-associate) 
 
 --- 
 
