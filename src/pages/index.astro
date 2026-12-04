@@ -48,7 +48,17 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
     <dl class="facts">
       <div><dt>Education</dt><dd>Information Security · Cal Poly Pomona</dd></div>
       <div><dt>Interests</dt><dd>Detection Engineering · Threat Hunting</dd></div>
-      <div><dt>Certifications</dt><dd>CompTIA Security+ · Red Team Operator · Blue Team Level 1 · Certified Detection Engineering Associate</dd></div>
+      <div>
+        <dt>Certifications</dt>
+        <dd>
+          <ul class="cert-list">
+            <li>Certified Red Team Operator</li>
+            <li>Certified Detection Engineering Associate</li>
+            <li>Blue Team Level 1</li>
+            <li>CompTIA Security+</li>
+          </ul>
+        </dd>
+      </div>
       <div>
         <dt>Currently working on</dt>
         <dd>
@@ -234,6 +244,9 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
   .facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
   .facts dd { margin: 0; font-weight: 500; }
   .facts dd a { color: var(--accent); }
+  .cert-list { margin: 2px 0 0; padding-left: 18px; }
+  .cert-list li { margin: 1px 0; }
+  .cert-list li::marker { color: var(--accent); }
   .facts dd a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
   .facts { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: none; padding: 6px 20px; font-size: 15px; line-height: 1.45; }
   .facts > div { padding: 11px 0; }
