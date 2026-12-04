@@ -26,7 +26,6 @@ export const CATEGORIES = {
   bandit: { label: 'Bandit (OverTheWire)', title: 'Bandit Writeups', short: 'Bandit', href: '/writeups/bandit/', blurb: 'Below are some of my Bandit OverTheWire writeups:' },
   projects: { label: 'Projects', title: 'Project Writeups', short: 'Project', href: '/writeups/projects/', blurb: 'Below are some of my project writeups:' },
   certifications: { label: 'Certifications', title: 'Certifications', short: 'Cert', href: '/certifications/', blurb: 'Below are the certifications I have earned and my reviews on each.' },
-  blog: { label: 'Blog', title: 'Posts', tab: 'Blog', short: 'Blog', href: '/blog/', blurb: 'My thoughts and ideas' },
 } as const;
 
 // original listing order from the old index pages (entries not listed fall back to date order)

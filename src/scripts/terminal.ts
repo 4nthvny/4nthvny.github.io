@@ -320,7 +320,7 @@ export function mountTerminal(root: HTMLElement) {
   const COMMANDS: Record<string, Cmd> = {
     help: () => `box:     ls  cd  pwd  cat  echo  grep  whoami  id  uname  history  clear  neofetch
 tools:   base64 [-d]  rot13  xxd [-r -p]  strings  nmap  curl  su  sudo  exit
-site:    open <about|writeups|htb|bandit|projects|certs|blog|github|linkedin>
+site:    open <about|writeups|htb|bandit|projects|certs|github|linkedin>
          certs  writeups  socials
 ctf:     flags  hint  submit <flag>  reset
 
@@ -534,7 +534,6 @@ linkedin  https://www.linkedin.com/in/anthony-d-rivera`,
         projects: ['/writeups/projects/', 'projects'],
         certs: ['/certifications/', 'certifications'],
         certifications: ['/certifications/', 'certifications'],
-        blog: ['/blog/', 'blog'],
         github: ['https://github.com/4nthvny', 'github'],
         linkedin: ['https://www.linkedin.com/in/anthony-d-rivera', 'linkedin'],
       };
