@@ -43,7 +43,9 @@ export const slugOf = (e: Entry) => e.data.permalink.replace(/^\/+|\/+$/g, '');
 export const urlOf = (e: Entry) => '/' + slugOf(e) + '/';
 
 export function imageOf(e: Entry) {
-  return e.data.image;
+  if (e.data.image) return e.data.image;
+  if (categoryOf(e) === 'htb') return '/assets/images/hackcat-v2.png';
+  return undefined;
 }
 
 export function readingTime(body = '') {
