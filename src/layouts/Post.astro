@@ -77,7 +77,70 @@ const isWriteup = ['htb', 'bandit', 'projects'].includes(catKey);
       if (el) io.observe(el);
     });
   }
+
+  // Click-to-zoom for content images (skips small inline icons and images that are already links).
+  const imgs = [...document.querySelectorAll<HTMLImageElement>('.prose img')].filter(
+    (img) => !img.closest('a') && !(img.parentElement?.tagName === 'P' && img.parentElement.childNodes.length > 1 && img.height < 40),
+  );
+  let box: HTMLDivElement | null = null;
+  const close = () => {
+    if (!box) return;
+    const b = box;
+    box = null;
+    b.classList.remove('open');
+    setTimeout(() => b.remove(), 200);
+    removeEventListener('scroll', close);
+  };
+  const open = (img: HTMLImageElement) => {
+    close();
+    const b = document.createElement('div');
+    b.className = 'zoom-box';
+    b.setAttribute('role', 'dialog');
+    b.setAttribute('aria-label', 'Enlarged image, click or press Escape to close');
+    const big = document.createElement('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    b.append(big);
+    b.addEventListener('click', close);
+    document.body.append(b);
+    box = b;
+    requestAnimationFrame(() => b.classList.add('open'));
+    addEventListener('scroll', close, { once: true, passive: true });
+  };
+  imgs.forEach((img) => {
+    img.classList.add('zoomable');
+    img.tabIndex = 0;
+    img.addEventListener('click', () => open(img));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 </script>
+
+<style is:global>
+  .prose img.zoomable { cursor: zoom-in; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .prose img.zoomable:hover,
+  .prose img.zoomable:focus-visible { transform: translateY(-3px) scale(1.012); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
+  .prose img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .zoom-box {
+    position: fixed; inset: 0; z-index: 1000;
+    display: grid; place-items: center; padding: 4vmin;
+    background: rgba(8, 8, 10, 0.86); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    cursor: zoom-out; opacity: 0; transition: opacity 0.2s ease;
+  }
+  .zoom-box.open { opacity: 1; }
+  .zoom-box img {
+    max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+    border: 1px solid #2a2a2a; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    transform: scale(0.94); transition: transform 0.2s ease;
+  }
+  .zoom-box.open img { transform: scale(1); }
+  @media (prefers-reduced-motion: reduce) {
+    .prose img.zoomable, .zoom-box, .zoom-box img { transition: none; }
+    .prose img.zoomable:hover { transform: none; }
+  }
+</style>
 
 <style>
   .post-head { padding-top: 48px; }
