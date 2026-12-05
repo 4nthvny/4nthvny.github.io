@@ -79,9 +79,10 @@ const isWriteup = ['htb', 'bandit', 'projects'].includes(catKey);
   }
 
   // Click-to-zoom for content images (skips small inline icons and images that are already links).
-  const imgs = [...document.querySelectorAll<HTMLImageElement>('.prose img')].filter(
-    (img) => !img.closest('a') && !(img.parentElement?.tagName === 'P' && img.parentElement.childNodes.length > 1 && img.height < 40),
-  );
+  // Inline icons sit in a <p> next to text and are tiny; decide only once the image has a real size.
+  const isIcon = (img: HTMLImageElement) =>
+    img.parentElement?.tagName === 'P' && img.parentElement.childNodes.length > 1 && img.naturalHeight > 0 && img.height < 40;
+  const imgs = [...document.querySelectorAll<HTMLImageElement>('.prose img')].filter((img) => !img.closest('a'));
   let box: HTMLDivElement | null = null;
   const close = () => {
     if (!box) return;
@@ -108,11 +109,14 @@ const isWriteup = ['htb', 'bandit', 'projects'].includes(catKey);
     addEventListener('scroll', close, { once: true, passive: true });
   };
   imgs.forEach((img) => {
+    const check = () => { if (isIcon(img)) { img.classList.remove('zoomable'); img.removeAttribute('tabindex'); } };
+    if (img.complete) check(); else img.addEventListener('load', check, { once: true });
+    if (isIcon(img)) return;
     img.classList.add('zoomable');
     img.tabIndex = 0;
-    img.addEventListener('click', () => open(img));
+    img.addEventListener('click', () => { if (img.classList.contains('zoomable')) open(img); });
     img.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+      if ((e.key === 'Enter' || e.key === ' ') && img.classList.contains('zoomable')) { e.preventDefault(); open(img); }
     });
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
