@@ -1,5 +1,5 @@
 ---
-title: Detection Engineering
+title: "Detection Engineering: Impacket"
 layout: post
 date: 2026-02-28
 image: /assets/images/detection_penguin.gif
