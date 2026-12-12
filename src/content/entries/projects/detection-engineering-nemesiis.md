@@ -71,14 +71,18 @@ I then converted to EQL and then did some replay testing against the lab logs: i
 
 ```eql
 any where
-  (`cs-uri-stem` : "*/WinSxS/*" and `cs-uri-stem` : "*.aspx/*" and
-   `cs-uri-stem` like~ ("*/.../*", "*\\..\\*")) or
-  (`cs-uri-stem` : "*Shared+Sub+New*" and `cs-uri-stem` : "*HttpContext.Current*")
+  (url.path : "*/WinSxS/*" and url.path : "*.aspx/*" and
+   url.path like~ ("*/.../*", "*\\..\\*")) or
+  (url.path : "*Shared+Sub+New*" and url.path : "*HttpContext.Current*")
 ```
 
-The field is named after the W3C log column here. If your pipeline maps IIS logs to ECS (like
-Elastic's IIS integration), swap `cs-uri-stem` for `url.path`, and check that your pipeline keeps the raw
+`url.path` is where ECS (and Elastic's IIS integration) puts the W3C `cs-uri-stem` column; if
+you query the raw log fields instead, swap it back. Either way, check that your pipeline keeps the raw
 path: if it normalizes the URL and collapses the `/.../` segments, the traversal part won't match.
+Same idea for the payload half: `Shared+Sub+New` relies on IIS logging spaces as `+`. If your
+pipeline URL-decodes the path, they come back as real spaces and that half won't match, but the
+WinSxS + traversal half doesn't depend on it, and that's the half that caught every exploit request
+in the lab.
 
 ## Rule 2: w3wp reading a page out of WinSxS
 
