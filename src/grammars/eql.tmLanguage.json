@@ -1,0 +1,89 @@
+{
+  "name": "eql",
+  "displayName": "EQL",
+  "scopeName": "source.eql",
+  "aliases": ["EQL"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#backtick-field" },
+    { "include": "#pipes" },
+    { "include": "#category" },
+    { "include": "#functions" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#numbers" },
+    { "include": "#fields" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.eql", "match": "//.*$" },
+        { "name": "comment.block.eql", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.eql",
+          "begin": "\"\"\"",
+          "end": "\"\"\""
+        },
+        {
+          "name": "string.quoted.double.eql",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [{ "name": "constant.character.escape.eql", "match": "\\\\." }]
+        }
+      ]
+    },
+    "backtick-field": {
+      "name": "entity.name.tag.field.eql",
+      "match": "`[^`]*`"
+    },
+    "pipes": {
+      "match": "(\\|)\\s*(head|tail|filter|unique|unique_count|count|sort)\\b",
+      "captures": {
+        "1": { "name": "keyword.operator.pipe.eql" },
+        "2": { "name": "keyword.control.pipe.eql" }
+      }
+    },
+    "category": {
+      "match": "(?:^|(?<=\\[))\\s*(any|process|file|network|registry|library|dns|authentication|driver|configuration|host|iam|intrusion_detection|malware|package|session|web)\\b(?=\\s+where\\b)",
+      "captures": { "1": { "name": "entity.name.type.category.eql" } }
+    },
+    "functions": {
+      "match": "\\b(add|between|cidrMatch|concat|divide|endsWith|endswith|indexOf|length|modulo|multiply|number|startsWith|startswith|string|stringContains|subtract|substring|wildcard|arrayContains|arrayCount|arraySearch)(?=\\s*\\()",
+      "captures": { "1": { "name": "entity.name.function.eql" } }
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.eql",
+          "match": "\\b(in|like|regex)~(?=[\\s(])"
+        },
+        {
+          "name": "keyword.control.eql",
+          "match": "\\b(sequence|sample|join|by|with|maxspan|until|where|and|or|not|in|like|regex|of|runs)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "name": "constant.language.eql",
+      "match": "\\b(true|false|null)\\b"
+    },
+    "numbers": {
+      "name": "constant.numeric.eql",
+      "match": "\\b\\d+(?:\\.\\d+)?(?:ms|s|m|h|d)?\\b"
+    },
+    "fields": {
+      "name": "entity.name.tag.field.eql",
+      "match": "\\b[A-Za-z_@][\\w@-]*(?:\\.[A-Za-z_@][\\w@-]*)+\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.eql",
+      "match": "==|!=|<=|>=|<|>|:|\\|"
+    }
+  }
+}

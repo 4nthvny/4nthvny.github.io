@@ -7,7 +7,7 @@ import { allEntries, entriesIn, urlOf, readingTime, excerpt, SITE } from '../lib
 const all = await allEntries();
 const writeups = all.filter((e) => e.id.startsWith('htb/') || e.id.startsWith('bandit/')).slice(0, 5);
 const certs = (await entriesIn('certifications')).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
-const [featured] = await entriesIn('projects');
+const featured = (await entriesIn('projects')).slice(0, 2);
 
 // names, dates and logos from the About page; full descriptions live there.
 // logos/*.png are trimmed + normalized to 128px squares so they read at a consistent size.
@@ -71,17 +71,21 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
     </div>
   </section>
 
-  {featured && (
+  {featured.length > 0 && (
     <section class="wrap section">
-      <div class="section-head"><h2>Featured project</h2><a href="/writeups/projects/">All projects →</a></div>
-      <a class="feature" href={urlOf(featured)}>
-        {featured.data.image && <div class="feature-img"><img src={featured.data.image} alt="" loading="lazy" /></div>}
-        <div class="feature-body">
-          <h3>{featured.data.title}</h3>
-          <p>{excerpt(featured.body, 260)}</p>
-          <span class="more">Read the write-up · {readingTime(featured.body)} min →</span>
-        </div>
-      </a>
+      <div class="section-head"><h2>{featured.length > 1 ? 'Featured projects' : 'Featured project'}</h2><a href="/writeups/projects/">All projects →</a></div>
+      <div class="features">
+        {featured.map((f) => (
+          <a class="feature" href={urlOf(f)}>
+            <div class="feature-img">{f.data.image && <img src={f.data.image} alt="" loading="lazy" />}</div>
+            <div class="feature-body">
+              <h3>{f.data.title}</h3>
+              <p>{excerpt(f.body, 170)}</p>
+              <span class="more">Read the write-up · {readingTime(f.body)} min →</span>
+            </div>
+          </a>
+        ))}
+      </div>
     </section>
   )}
 
@@ -255,9 +259,10 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
   .facts > div { padding: 11px 0; }
   .facts dt { font-size: 11.5px; margin-bottom: 3px; }
 
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px; }
   .feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--line);
     border-radius: 0;
     background: var(--surface);
@@ -267,13 +272,13 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
     transition: border-color 0.15s;
   }
   .feature:hover { color: var(--text); border-color: var(--line-2); }
-  .feature-img { background: var(--surface-2); min-height: 220px; }
-  .feature-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .feature-body { padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-  .feature h3 { font-size: clamp(20px, 2.6vw, 26px); letter-spacing: -0.03em; line-height: 1.2; margin: 0; }
+  .feature-img { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); }
+  .feature-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
+  .feature-body { flex: 1; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .feature-body .more { margin-top: auto; }
+  .feature h3 { font-size: clamp(19px, 2.2vw, 23px); letter-spacing: -0.03em; line-height: 1.2; margin: 0; }
   .feature p { color: var(--muted); margin: 0; }
   .more { font-weight: 600; color: var(--accent); font-size: 15px; margin-top: 4px; }
-  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; } .feature-img { aspect-ratio: 16 / 9; min-height: 0; } }
 
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
