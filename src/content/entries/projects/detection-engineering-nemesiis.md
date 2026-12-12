@@ -1,6 +1,5 @@
 ---
 title: "Detection Engineering: NemesIIS"
-subtitle: "Detecting NemesIIS (CVE-2026-142748): Two Rules That Actually Matter"
 image: /assets/images/writeups/nemesiis/cover.jpg
 date: 2026-12-11
 permalink: /writeups/projects/detection-engineering/nemesiis/
