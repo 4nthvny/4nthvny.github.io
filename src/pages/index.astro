@@ -22,14 +22,17 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
 ---
 <Base>
   <section class="hero-banner">
-    <img
-      class="banner-art"
-      src="/assets/images/home-banner.webp"
-      alt=""
-      width="1132"
-      height="724"
-      fetchpriority="high"
-    />
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/home-banner-still.webp" />
+      <img
+        class="banner-art"
+        src="/assets/images/home-banner-anim.webp"
+        alt=""
+        width="766"
+        height="512"
+        fetchpriority="high"
+      />
+    </picture>
     <img class="banner-left" src="/assets/images/home-banner-left.webp" alt="" width="160" height="724" />
     <div class="hero">
     <div class="hero-copy">
