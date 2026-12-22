@@ -55,6 +55,7 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
         <dt>Certifications</dt>
         <dd>
           <ul class="cert-list">
+            <li>CRTL</li>
             <li>CRTO</li>
             <li>CDEA</li>
             <li>BTL1</li>
@@ -65,9 +66,7 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
       <div>
         <dt>Currently working on</dt>
         <dd>
-          <a href="https://www.zeropointsecurity.co.uk/course/red-team-ops-ii" target="_blank" rel="noopener">
-            CRTL · Certified Red Team Lead ↗
-          </a>
+          Probably LeetCode &amp; <a href="https://academy.hackthebox.com/preview/certifications/htb-certified-detection-engineering-principal" target="_blank" rel="noopener">CDEP ↗</a> in the near future
         </dd>
       </div>
     </dl>
@@ -251,7 +250,7 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
   .facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
   .facts dd { margin: 0; font-weight: 500; }
   .facts dd a { color: var(--accent); }
-  .cert-list { list-style: none; margin: 4px 0 0; padding: 0; }
+  .cert-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: 30px; }
   .cert-list li { display: flex; align-items: center; gap: 9px; margin: 3px 0; }
   .cert-list li::before {
     content: ''; flex-shrink: 0; width: 18px; height: 17px;
