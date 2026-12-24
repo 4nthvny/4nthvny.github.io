@@ -1,7 +1,7 @@
 ---
 title: Sunday
 layout: post
-date: 2026-11-30
+date: 2025-09-12
 permalink: /writeups/htb/sunday/
 ---
 

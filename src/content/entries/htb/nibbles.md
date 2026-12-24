@@ -1,7 +1,7 @@
 ---
 title: Nibbles
 layout: post
-date: 2026-11-30
+date: 2025-09-11
 permalink: /writeups/htb/nibbles/
 ---
 

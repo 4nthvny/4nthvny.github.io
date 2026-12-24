@@ -1,6 +1,6 @@
 ---
 title: Active
-date: 2026-11-30
+date: 2025-09-17
 permalink: /writeups/htb/active/
 ---
 

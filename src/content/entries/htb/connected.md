@@ -1,6 +1,6 @@
 ---
 title: Connected
-date: 2026-11-30
+date: 2025-09-15
 permalink: /writeups/htb/connected/
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Flight
 layout: post
-date: 2026-11-30
+date: 2025-09-18
 permalink: /writeups/htb/flight/
 ---
 

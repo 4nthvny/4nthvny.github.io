@@ -1,6 +1,6 @@
 ---
 title: Chatterbox
-date: 2026-11-30
+date: 2025-09-16
 permalink: /writeups/htb/chatterbox/
 ---
 

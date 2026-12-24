@@ -1,7 +1,7 @@
 ---
 title: Devvortex
 layout: post
-date: 2026-11-30
+date: 2025-09-20
 permalink: /writeups/htb/devvortex/
 ---
 
