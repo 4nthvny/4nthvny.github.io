@@ -14,10 +14,10 @@ const featured = (await entriesIn('projects')).slice(0, 2);
 // darkLogo: the mark is too dark to see on the dark theme, so it gets inverted there.
 const experience: { org: string; role?: string; when: string; logo: string; darkLogo?: boolean }[] = [
   { org: 'SoFi', role: 'Security Analyst Intern', when: 'Jun 2026 – Aug 2026', logo: '/assets/images/logos/sofi.png' },
-  { org: 'Collegiate Penetration Testing Competition (CPTC)', role: 'Captain', when: 'Jun 2025 – Present', logo: '/assets/images/logos/cptc.png' },
+  { org: 'Collegiate Penetration Testing Competition (CPTC)', role: 'Captain, Penetration Tester', when: 'Jun 2025 – Present', logo: '/assets/images/logos/cptc.png' },
   { org: 'Collegiate Cyber Defense Competition (CCDC)', role: 'Threat Hunter', when: 'Jun 2025 – Present', logo: '/assets/images/logos/ccdc.png', darkLogo: true },
   { org: 'Information Technology Competition (ITC)', role: 'Security', when: 'Apr 2025', logo: '/assets/images/logos/itc.png' },
-  { org: 'National Cyber League (NCL)', when: 'Aug 2024 – Oct 2024', logo: '/assets/images/logos/ncl.png' },
+  { org: 'National Cyber League (NCL)', role: 'Competitor', when: 'Aug 2024 – Oct 2024', logo: '/assets/images/logos/ncl.png' },
 ];
 ---
 <Base>
