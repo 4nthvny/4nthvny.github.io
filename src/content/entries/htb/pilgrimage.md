@@ -1,7 +1,7 @@
 ---
 title: Pilgrimage
 layout: post
-date: 2025-09-12
+date: 2026-09-12
 permalink: /writeups/htb/pilgrimage/
 ---
 

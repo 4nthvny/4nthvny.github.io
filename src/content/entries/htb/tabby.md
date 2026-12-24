@@ -1,7 +1,7 @@
 ---
 title: Tabby
 layout: post
-date: 2025-09-15
+date: 2026-09-15
 permalink: /writeups/htb/tabby/
 ---
 

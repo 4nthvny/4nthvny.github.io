@@ -1,7 +1,7 @@
 ---
 title: Popcorn
 layout: post
-date: 2025-09-21
+date: 2026-09-21
 permalink: /writeups/htb/popcorn/
 ---
 
