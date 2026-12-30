@@ -22,18 +22,9 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
 ---
 <Base>
   <section class="hero-banner">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/images/home-banner-still.webp" />
-      <img
-        class="banner-art"
-        src="/assets/images/home-banner-anim.webp"
-        alt=""
-        width="766"
-        height="512"
-        fetchpriority="high"
-      />
-    </picture>
-    <img class="banner-left" src="/assets/images/home-banner-left.webp" alt="" width="160" height="724" />
+    <!-- City Violet skyline (public/assets/js/city.js, unmodified from the kit). The CSS background shows the
+         lit photo until the canvas paints, or if JS is off; the <img> is for browsers without canvas. -->
+    <canvas class="city" tabindex="0" width="3840" height="1280" aria-label="City skyline. Press Enter for a blackout."><img src="/assets/images/skyline/city-lit.webp" alt="" width="3840" height="1280" /></canvas>
     <div class="hero">
     <div class="hero-copy">
       <h1>Anthony Rivera</h1>
@@ -72,6 +63,67 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
     </dl>
     </div>
   </section>
+  <script is:inline defer src="/assets/js/city.js"></script>
+  <script is:inline>
+    addEventListener('DOMContentLoaded', () => {
+      const canvas = document.querySelector('canvas.city');
+      if (!canvas || typeof mountCity !== 'function') return;
+      let stop = null;
+      const start = () => mountCity(canvas, '/assets/images/skyline/city-lit.webp', '/assets/images/skyline/city-dark.webp').then((fn) => { stop = fn; });
+      start();
+
+      // city.js listens on the canvas itself. The intro and info card sit on top of it, so pass the pointer
+      // through to the canvas from the rest of the banner. Text stays selectable and links/buttons work;
+      // a plain click (not a drag-select, not on a control) starts the blackout like a click on the city.
+      const banner = canvas.parentElement;
+      const mobile = matchMedia('(max-width: 1279px)');
+      const overCity = (e) => {
+        const b = banner.getBoundingClientRect();
+        const bottom = b.top + (mobile.matches ? parseFloat(getComputedStyle(banner).paddingTop) : b.height);
+        return e.clientY >= b.top && e.clientY < bottom;
+      };
+      const send = (type, e) => canvas.dispatchEvent(new PointerEvent(type, { clientX: e.clientX, clientY: e.clientY, pointerId: e.pointerId, pointerType: e.pointerType, isPrimary: e.isPrimary }));
+      let inside = false;
+      banner.addEventListener('pointermove', (e) => {
+        if (e.target === canvas) { inside = false; return; }
+        if (overCity(e)) { send('pointermove', e); inside = true; }
+        else if (inside) { send('pointerleave', e); inside = false; }
+      });
+      banner.addEventListener('pointerleave', (e) => { if (inside) send('pointerleave', e); inside = false; });
+      banner.addEventListener('click', (e) => {
+        if (e.target === canvas || e.target.closest('a, button, input, textarea, select, label, summary')) return;
+        if (!getSelection().isCollapsed || !overCity(e)) return;
+        send('pointerdown', e);
+      });
+
+      // gentle parallax drift: the skyline eases slightly away from the cursor.
+      // Desktop mouse only; off for reduced motion. city.js maps the pointer from the canvas's on-screen box,
+      // which includes this transform, so the blackout stays under the cursor.
+      const drift = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1280px) and (prefers-reduced-motion: no-preference)');
+      const MAX_X = 0.55, MAX_Y = 1; // percent of the canvas size
+      let goalX = 0, goalY = 0, nowX = 0, nowY = 0, driftFrame = 0;
+      const step = () => {
+        nowX += (goalX - nowX) * 0.07; nowY += (goalY - nowY) * 0.07;
+        if (Math.abs(goalX - nowX) < 0.001 && Math.abs(goalY - nowY) < 0.001) { nowX = goalX; nowY = goalY; driftFrame = 0; }
+        else driftFrame = requestAnimationFrame(step);
+        canvas.style.transform = `translate(${nowX.toFixed(3)}%, ${nowY.toFixed(3)}%) scale(1.022)`;
+      };
+      const aim = (x, y) => { goalX = x; goalY = y; if (!driftFrame) driftFrame = requestAnimationFrame(step); };
+      banner.addEventListener('pointermove', (e) => {
+        if (!drift.matches || e.pointerType !== 'mouse') return;
+        const b = banner.getBoundingClientRect();
+        const nx = ((e.clientX - b.left) / b.width) * 2 - 1, ny = ((e.clientY - b.top) / b.height) * 2 - 1;
+        aim(-Math.max(-1, Math.min(1, nx)) * MAX_X, -Math.max(-1, Math.min(1, ny)) * MAX_Y);
+      });
+      banner.addEventListener('pointerleave', () => { if (drift.matches) aim(0, 0); });
+      const applyDrift = () => { if (drift.matches) canvas.style.transform = 'scale(1.022)'; else { cancelAnimationFrame(driftFrame); driftFrame = 0; goalX = goalY = nowX = nowY = 0; canvas.style.transform = ''; } };
+      drift.addEventListener('change', applyDrift); applyDrift();
+
+      // release listeners and frames when the page goes away; remount if it comes back from the back/forward cache
+      addEventListener('pagehide', () => { if (stop) { stop(); stop = null; } });
+      addEventListener('pageshow', (e) => { if (e.persisted && !stop) start(); });
+    });
+  </script>
 
   {featured.length > 0 && (
     <section class="wrap section">
@@ -140,12 +192,12 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
 
 <style>
   /* ---------- banner hero ----------
-     Full-bleed CRT art anchored right; intro + facts sit in the art's empty left half.
+     Full-bleed city skyline anchored top-right; intro + facts sit on the left over a soft dark gradient.
      The banner is always dark (even in light mode), so it carries its own dark tokens. */
   .hero-banner {
     --bg: #0c0d0f; /* site's dark background; the art is transparent so this shows through */
     /* same neutral dark tokens as the rest of the site's dark theme */
-    --surface: rgba(20, 21, 24, 0.88);
+    --surface: rgba(16, 17, 20, 0.62); /* see-through so the skyline (and blackout) shows behind the info card */
     --surface-2: #1b1c20;
     --line: #26282d;
     --line-2: #34373d;
@@ -162,33 +214,28 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
     background: var(--bg);
     color: var(--text);
     border-bottom: 1px solid var(--line);
-    min-height: 400px;
+    /* same height as the live banner: at least 400px, otherwise as tall as the intro + info card need */
+    --city-h: 400px;
+    min-height: var(--city-h);
     display: flex;
     align-items: center;
   }
-  .banner-art {
+  /* the skyline: full 3:1 canvas pinned top-right; wide enough to fill the banner height, the banner clips the rest */
+  .city {
     position: absolute;
     top: 0;
     right: 0;
-    height: 100%;
-    width: auto;
+    width: max(100%, calc(var(--city-h) * 3));
+    height: auto;
+    aspect-ratio: 3 / 1;
     max-width: none;
-    user-select: none;
-    pointer-events: none;
+    background: url('/assets/images/skyline/city-lit.webp') top right / 100% auto no-repeat;
+    cursor: crosshair;
+    touch-action: pan-y;
+    transform-origin: 50% 50%;
+    will-change: transform;
   }
-  /* the art's left-edge decorations (line, dots, star), pinned to the banner's left edge above the fade */
-  .banner-left {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: auto;
-    max-width: none;
-    z-index: 2;
-    pointer-events: none;
-    user-select: none;
-  }
-  /* fade the art out behind the content column so text always reads cleanly */
+  /* dim the city behind the content column so the text reads cleanly; the skyline stays visible through it */
   .hero-banner::before {
     content: '';
     position: absolute;
@@ -196,9 +243,10 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
     z-index: 1;
     background: linear-gradient(
       90deg,
-      var(--bg) 0,
-      var(--bg) calc(var(--pad-l) + var(--content-w) - 40px),
-      transparent calc(var(--pad-l) + var(--content-w) + 160px)
+      rgba(8, 9, 11, 0.8) 0,
+      rgba(8, 9, 11, 0.76) calc(var(--pad-l) + var(--content-w) * 0.55),
+      rgba(8, 9, 11, 0.62) calc(var(--pad-l) + var(--content-w) - 20px),
+      transparent calc(var(--pad-l) + var(--content-w) + 220px)
     );
     pointer-events: none;
   }
@@ -220,10 +268,11 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
 
   /* narrow screens: art becomes a strip on top, content stacks below it */
   @media (max-width: 1279px) {
-    .hero-banner { display: block; min-height: 0; }
+    /* same strip height as before; the 3:1 canvas covers the full width and is clipped to the strip */
+    .hero-banner { --strip: clamp(220px, 42vw, 360px); display: block; min-height: 0; padding-top: var(--strip); }
     .hero-banner::before { display: none; }
-    .banner-art { position: static; display: block; width: 100%; height: clamp(220px, 42vw, 360px); object-fit: contain; object-position: right center; }
-    .banner-left { display: none; }
+    .hero-banner::after { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--strip) - 1px); height: 1px; background: var(--line); z-index: 2; }
+    .city { width: max(100%, calc(var(--strip) * 3)); clip-path: inset(0 0 calc(100% - var(--strip)) 0); }
     .hero { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 40px var(--gutter) 48px; grid-template-columns: minmax(0, 1fr) 345px; }
   }
   @media (max-width: 820px) {
@@ -257,7 +306,7 @@ const experience: { org: string; role?: string; when: string; logo: string; dark
     background: url('/assets/images/doodles/chalk/star-bullet-purple.png') center / contain no-repeat;
   }
   .facts dd a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
-  .facts { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: none; padding: 6px 20px; font-size: 15px; line-height: 1.45; }
+  .facts { backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); box-shadow: none; padding: 6px 20px; font-size: 15px; line-height: 1.45; }
   .facts > div { padding: 11px 0; }
   .facts dt { font-size: 11.5px; margin-bottom: 3px; }
 
