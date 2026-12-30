@@ -10,7 +10,7 @@ export const SITE = {
   email: 'anthony.d.rivera@outlook.com',
   github: 'https://github.com/4nthvny',
   linkedin: 'https://www.linkedin.com/in/anthony-d-rivera',
-  defaultImage: '/4nthvny-share.png',
+  defaultImage: '/4nthvny-og.jpg',
 };
 
 export const NAV = [
